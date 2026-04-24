@@ -93,21 +93,38 @@ export const Landing = () => {
       className="min-h-screen flex flex-col items-center justify-center relative px-6 overflow-hidden mesh-gradient"
       onMouseMove={handleMouseMove}
     >
-      {/* Background Decorative Elements */}
+      {/* Background Decorative Glows */}
       <motion.div 
-        style={{ x: bgMoveX, y: bgMoveY }}
         className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-primary-600/10 blur-[120px] rounded-full pointer-events-none" 
       />
       <motion.div 
-        style={{ x: bgMoveY, y: bgMoveX }}
         className="absolute bottom-1/4 -right-20 w-[600px] h-[600px] bg-accent-500/10 blur-[150px] rounded-full pointer-events-none" 
+      />
+
+      {/* Floating Interactive Objects */}
+      <motion.div
+        animate={{ y: [0, -30, 0], rotate: [0, 10, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        style={{ x: bgMoveX, y: bgMoveY }}
+        className="absolute top-[15%] right-[15%] w-32 h-32 rounded-full bg-gradient-to-tr from-primary-500/20 to-accent-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(139,92,246,0.3)] pointer-events-none z-0"
+      />
+      <motion.div
+        animate={{ y: [0, 40, 0], rotate: [15, -5, 15] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        style={{ x: bgMoveY, y: bgMoveX }}
+        className="absolute top-[40%] left-[10%] w-24 h-24 rounded-[2rem] bg-gradient-to-br from-secondary-500/20 to-primary-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(59,130,246,0.3)] pointer-events-none z-0"
+      />
+      <motion.div
+        animate={{ y: [0, -25, 0], rotate: [-15, 5, -15] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        style={{ x: moveX, y: moveY }}
+        className="absolute bottom-[20%] right-[25%] w-20 h-40 rounded-full bg-gradient-to-b from-accent-500/20 to-secondary-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(6,182,212,0.3)] pointer-events-none z-0"
       />
 
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        style={{ x: moveX, y: moveY }}
         className="w-full max-w-5xl text-center z-10"
       >
         <motion.div variants={itemVariants} className="flex justify-center mb-8">
