@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, Code, Settings, Bell, Search, Menu, Zap } from 'lucide-react';
+import { LayoutDashboard, Code, Settings, Bell, Search, Menu, Zap, History } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export const Header = ({ toggleSidebar }) => {
@@ -51,7 +51,8 @@ export const Sidebar = ({ isOpen, closeSidebar }) => {
   const location = useLocation();
   
   const navItems = [
-    { path: '/', icon: <LayoutDashboard className="w-5 h-5" />, label: 'Dashboard' },
+    { path: '/', icon: <History className="w-5 h-5" />, label: 'Home' },
+    { path: '/dashboard', icon: <LayoutDashboard className="w-5 h-5" />, label: 'Dashboard' },
     { path: '/projects', icon: <Code className="w-5 h-5" />, label: 'Projects' },
     { path: '/settings', icon: <Settings className="w-5 h-5" />, label: 'Settings' },
   ];
