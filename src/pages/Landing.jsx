@@ -101,25 +101,23 @@ export const Landing = () => {
         className="absolute bottom-1/4 -right-20 w-[600px] h-[600px] bg-accent-500/10 blur-[150px] rounded-full pointer-events-none" 
       />
 
-      {/* Floating Interactive Objects */}
-      <motion.div
-        animate={{ y: [0, -30, 0], rotate: [0, 10, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ x: bgMoveX, y: bgMoveY }}
-        className="absolute top-[15%] right-[15%] w-32 h-32 rounded-full bg-gradient-to-tr from-primary-500/20 to-accent-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(139,92,246,0.3)] pointer-events-none z-0"
-      />
-      <motion.div
-        animate={{ y: [0, 40, 0], rotate: [15, -5, 15] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        style={{ x: bgMoveY, y: bgMoveX }}
-        className="absolute top-[40%] left-[10%] w-24 h-24 rounded-[2rem] bg-gradient-to-br from-secondary-500/20 to-primary-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(59,130,246,0.3)] pointer-events-none z-0"
-      />
-      <motion.div
-        animate={{ y: [0, -25, 0], rotate: [-15, 5, -15] }}
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        style={{ x: moveX, y: moveY }}
-        className="absolute bottom-[20%] right-[25%] w-20 h-40 rounded-full bg-gradient-to-b from-accent-500/20 to-secondary-500/20 glass border border-white/10 shadow-[0_0_40px_rgba(6,182,212,0.3)] pointer-events-none z-0"
-      />
+      {/* Floating Interactive Objects (Smaller, Faster, Perimeter placement) */}
+      {[
+        { top: '10%', left: '10%', width: 'w-16 h-16', delay: 0, duration: 3, rotate: 45, color: 'from-primary-500/20 to-accent-500/20', rounded: 'rounded-full' },
+        { top: '70%', left: '15%', width: 'w-12 h-24', delay: 0.5, duration: 4, rotate: -20, color: 'from-secondary-500/20 to-primary-500/20', rounded: 'rounded-[1rem]' },
+        { top: '20%', right: '10%', width: 'w-20 h-20', delay: 1, duration: 3.5, rotate: 15, color: 'from-accent-500/20 to-secondary-500/20', rounded: 'rounded-full' },
+        { top: '80%', right: '15%', width: 'w-14 h-14', delay: 1.5, duration: 2.5, rotate: -45, color: 'from-primary-500/20 to-secondary-500/20', rounded: 'rounded-xl' },
+        { top: '40%', left: '5%', width: 'w-10 h-10', delay: 2, duration: 3, rotate: 90, color: 'from-accent-500/20 to-primary-500/20', rounded: 'rounded-full' },
+        { top: '50%', right: '8%', width: 'w-16 h-32', delay: 2.5, duration: 4, rotate: 10, color: 'from-secondary-500/20 to-accent-500/20', rounded: 'rounded-full' }
+      ].map((obj, i) => (
+        <motion.div
+          key={i}
+          animate={{ y: [0, -30, 0], rotate: [obj.rotate, obj.rotate + 15, obj.rotate] }}
+          transition={{ duration: obj.duration, repeat: Infinity, ease: "easeInOut", delay: obj.delay }}
+          style={{ x: i % 2 === 0 ? bgMoveX : moveX, y: i % 2 === 0 ? bgMoveY : moveY, top: obj.top, left: obj.left, right: obj.right }}
+          className={`absolute ${obj.width} ${obj.rounded} bg-gradient-to-tr ${obj.color} glass border border-white/10 shadow-[0_0_30px_rgba(255,255,255,0.05)] pointer-events-none -z-10`}
+        />
+      ))}
 
       <motion.div
         variants={containerVariants}
